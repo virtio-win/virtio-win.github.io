@@ -102,6 +102,7 @@ article th { border-bottom: 2px solid var(--ink); }
 .tab-bar [aria-pressed=true], .versions [aria-current] { background: var(--blue); color: #FFF; }
 .tab-bar :focus-visible, .versions :focus-visible { outline-offset: -4px; box-shadow: none; }
 .tab-bar + div { padding-top: 4px; }
+.tab-title { display: none; }
 
 @media (max-width: 1080px) {
   .article { grid-template-columns: minmax(0, 720px); gap: 0; }
@@ -111,6 +112,8 @@ article th { border-bottom: 2px solid var(--ink); }
   .article-page { display: block; }
 }
 @media print {
-  .top, .menu, .toc, .bottom, .edit { display: none; }
+  .top, .menu, .toc, .bottom, .edit, .tab-bar { display: none; }
+  .tabs > div[hidden] { display: block !important; }
+  .tab-title { display: block; }
   .article-page { display: block; }
 }
