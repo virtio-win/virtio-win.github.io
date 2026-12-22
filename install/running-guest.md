@@ -8,6 +8,8 @@ redirect_from:
 
 Remember to be cautious when installing or updating drivers, as improper installation or incompatible drivers can cause system instability. Make sure you have the correct driver for your hardware, and back up your data before making any significant changes to your system.
 
+To load storage drivers while you install Windows, so that setup can see the disk, see [Load storage drivers during Windows setup](windows-setup.md).
+
 ## Variant 1: using the Installation Wizard
 
 This is the best option for regular users that just want to install the drivers on their VM

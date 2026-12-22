@@ -34,7 +34,7 @@ Remember to be cautious when installing or updating drivers, as improper install
    - The "Load Driver" window will open. Insert the USB flash drive or attach the Virtio-Win ISO containing the driver files you prepared earlier.
 
 10. **Browse for Drivers:**
-    - Click "Browse" and navigate to the USB flash drive to find the driver files you downloaded. Select the appropriate driver and click "Next."
+    - Click "Browse" and navigate to the USB flash drive or the attached Virtio-Win ISO (it appears as a CD drive) to find the driver files. On the Virtio-Win ISO, each driver has a folder per Windows version and architecture, for example `viostor\w11\amd64` or `vioscsi\2k25\amd64`. Select the appropriate driver and click "Next."
 
 11. **Install the Driver:**
     - Windows will load the driver. Once the driver is loaded successfully, you should see your hard disk or storage device listed in the installation window.
