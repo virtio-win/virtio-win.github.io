@@ -1,0 +1,69 @@
+# Devices in the finder on the home page.
+# The IDs come from the INF files in kvm-guest-drivers-windows.
+- name: Network
+  driver: NetKVM
+  what: Network adapter
+  ids: ["1000", "1041"]
+  docs:
+    - { title: Receive segment coalescing, url: /drivers/netkvm-rsc }
+    - { title: Statistics with netkvm-wmi, url: /drivers/netkvm-wmi }
+    - { title: NetKVM overview, url: "http://www.linux-kvm.org/page/WindowsGuestDrivers/kvmnet" }
+- name: Block disk
+  driver: viostor
+  what: Block storage controller
+  ids: ["1001", "1042"]
+  docs:
+    - { title: Load it during Windows setup, url: /install/windows-setup }
+    - { title: viostor overview, url: "http://www.linux-kvm.org/page/WindowsGuestDrivers/viostor" }
+- name: SCSI disk
+  driver: vioscsi
+  what: SCSI storage controller
+  ids: ["1004", "1048"]
+  docs:
+    - { title: Load it during Windows setup, url: /install/windows-setup }
+- name: Shared folder
+  driver: viofs
+  what: virtio-fs file sharing
+  ids: ["105A"]
+  docs:
+    - { title: Share a host folder, url: /drivers/virtio-fs/ }
+    - { title: Mount several shares, url: /drivers/virtio-fs/several-shares }
+- name: Serial port
+  driver: vioserial
+  what: Host and guest channels
+  ids: ["1003", "1043"]
+  docs:
+    - { title: QEMU guest agent, url: /guides/guest-agent }
+    - { title: Send console output to the host, url: /guides/console-output }
+- name: VSock
+  driver: viosock
+  what: Host and guest sockets
+  ids: ["1012", "1053"]
+  docs:
+    - { title: SSH to a guest without a network, url: /guides/ssh-over-vsock }
+- name: Display
+  driver: viogpudo
+  what: Display adapter
+  ids: ["1050"]
+  docs:
+    - { title: HLK display errata, url: /certify/hlk-errata }
+- name: Balloon
+  driver: balloon
+  what: Memory ballooning
+  ids: ["1002", "1045"]
+- name: Hotplug memory
+  driver: viomem
+  what: Memory hotplug
+  ids: ["1058"]
+- name: Input
+  driver: vioinput
+  what: "Keyboard, mouse and tablet"
+  ids: ["1052"]
+- name: Random numbers
+  driver: viorng
+  what: Entropy source
+  ids: ["1005", "1044"]
+- name: Crypto
+  driver: viocrypt
+  what: Cryptographic device
+  ids: ["1054"]

@@ -1,0 +1,48 @@
+# The sections and articles shown in the menu and on the home page.
+# Add a new article here after you create its file.
+- id: install
+  title: Install
+  summary: Get drivers into a Windows guest.
+  items:
+    - { title: Install drivers in a running guest, url: /install/running-guest }
+    - { title: Load storage drivers during Windows setup, url: /install/windows-setup }
+    - { title: Set up Windows 11 on ARM64, url: /install/windows-arm64 }
+    - { title: Install a test-signed driver, url: /install/test-signed }
+    - { title: "Releases, builds and source tags", url: /install/releases }
+- id: drivers
+  title: Drivers
+  summary: Set up and tune one driver.
+  items:
+    - { title: "virtio-fs: share a host folder", url: /drivers/virtio-fs/ }
+    - { title: "virtio-fs: mount several shares", url: /drivers/virtio-fs/several-shares }
+    - { title: "virtio-fs: limits and tests", url: /drivers/virtio-fs/tests }
+    - { title: "NetKVM: receive segment coalescing", url: /drivers/netkvm-rsc }
+    - { title: "NetKVM: statistics with netkvm-wmi", url: /drivers/netkvm-wmi }
+- id: guides
+  title: Guides
+  summary: Connect the host and the guest.
+  items:
+    - { title: SSH to a guest without a network, url: /guides/ssh-over-vsock }
+    - { title: Run commands with the QEMU guest agent, url: /guides/guest-agent }
+    - { title: Send guest console output to the host, url: /guides/console-output }
+- id: build
+  title: Build
+  summary: Compile the drivers and work on the code.
+  items:
+    - { title: Build with the EWDK, url: /build/ewdk/ }
+    - { title: Customize a build, url: /build/customize }
+    - { title: Use DMA in VirtIO WDF drivers, url: /build/dma }
+    - { title: Older toolchains, url: /build/older-toolchains }
+- id: certify
+  title: Debug and certify
+  summary: Trace problems and pass Microsoft’s tests.
+  items:
+    - { title: Collect traces and debug a guest, url: /certify/tracing }
+    - { title: HLK failures and known errata, url: /certify/hlk-errata }
+- id: contribute
+  title: Contribute
+  summary: Send a fix to the drivers or this wiki.
+  items:
+    - { title: Submit a patch, url: /contribute/submit-a-patch }
+    - { title: Report a driver problem, url: "https://github.com/virtio-win/kvm-guest-drivers-windows/issues" }
+    - { title: Edit this wiki, url: "https://github.com/virtio-win/virtio-win.github.io" }

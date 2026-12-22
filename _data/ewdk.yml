@@ -1,0 +1,5 @@
+# Versions in the picker on the EWDK build pages, newest first.
+- { version: 26H1, url: /build/ewdk/ }
+- { version: 24H2, url: /build/ewdk/24h2 }
+- { version: 22H2, url: /build/ewdk/22h2 }
+- { version: 21H2, url: /build/ewdk/21h2 }

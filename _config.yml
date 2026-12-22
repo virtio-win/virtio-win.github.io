@@ -1,0 +1,9 @@
+title: virtio-win
+description: Install, tune and build the VirtIO drivers for Windows guests on KVM and QEMU.
+repository: virtio-win/virtio-win.github.io
+
+plugins:
+  - jekyll-redirect-from
+
+exclude:
+  - Readme.md
