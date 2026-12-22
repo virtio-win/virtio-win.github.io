@@ -3,11 +3,7 @@ layout: article
 title: "Older toolchains"
 permalink: /build/older-toolchains
 redirect_from:
-  - '/Development/Building-the-drivers-using-Visual-Studio-2017'
   - '/Development/Old-build-configurations'
-  - '/Development/Building-the-drivers-using-EWDK-1903-2004'
-  - '/Development/Building-the-drivers-using-Enterprise-WDK-(EWDK)-1809'
-  - '/Development/Building-drivers-for-Windows-7-and-below'
 ---
 
 Use these instructions only for old branches and tags. For current code, [build with the EWDK](ewdk/index.md).
