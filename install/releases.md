@@ -4,7 +4,6 @@ title: "Releases, builds and source tags"
 permalink: /install/releases
 redirect_from:
   - '/Knowledge-Base/Builds-and-tags-mapping'
-  - '/Knowledge-Base/Matching-build-to-source'
 ---
 
 Download the [latest or stable binary drivers](https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/index.html).

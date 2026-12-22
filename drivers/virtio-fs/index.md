@@ -5,6 +5,14 @@ permalink: /drivers/virtio-fs/
 redirect_from:
   - '/Knowledge-Base/Virtiofs-qs'
   - '/Knowledge-Base/Virtiofs:-Shared-file-system'
+moved:
+  multiple-virtiofs-instances: several-shares
+  setup-1: several-shares#setup
+  mount: several-shares#mount
+  unmount: several-shares#unmount
+  known-limitations: tests#known-limitations
+  testing: tests#testing
+  winfsp-tests: tests#winfsp-tests
 ---
 
 Virtiofs is a shared file system that lets virtual machines access a directory tree on the host, it is designed to offer local file system semantics and performance.

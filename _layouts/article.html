@@ -4,7 +4,7 @@ layout: default
 {% assign current = page.nav | default: page.url %}
 <div class="article-page">
 <main id="content" class="article">
-<article>
+<article{% if page.moved %} data-moved="{{ page.moved | jsonify | escape }}"{% endif %}>
 <h1>{{ page.title | escape }}</h1>
 {% if page.ewdk %}
 <nav class="versions" aria-label="EWDK version">

@@ -4,8 +4,6 @@ title: "Submit a patch"
 permalink: /contribute/submit-a-patch
 redirect_from:
   - '/Contribution/Submitting-patches'
-  - '/Contribution/CI-keywords'
-  - '/Development/git-and-cr\lf'
 ---
 
 ## Set up Git line endings
