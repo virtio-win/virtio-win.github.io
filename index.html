@@ -1,0 +1,51 @@
+---
+layout: default
+redirect_from:
+  - /Contribution/
+  - /Development/
+  - /Knowledge-Base/
+---
+<main id="content">
+<section class="hero">
+<div class="pitch">
+<h1>Windows drivers for KVM and QEMU guests</h1>
+<p>Network, storage, file sharing and more for Windows virtual machines. Install the signed drivers, look up a device, or build from source.</p>
+<div class="actions">
+<a class="button" href="https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/latest-virtio/virtio-win.iso">Download the latest ISO</a>
+<a href="{{ '/install/running-guest' | relative_url }}">How to install it</a>
+</div>
+</div>
+<div class="finder">
+<h2><svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1.5 L23 20.5 H1 Z" fill="#FFC72C" stroke="#0E1B33" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8 V14 M12 16.4 V17.8" stroke="#0E1B33" stroke-width="2"/></svg>Which device is missing a driver?</h2>
+<div class="finder-body">
+<div class="devices" hidden></div>
+<div class="details">
+{% for d in site.data.devices %}
+<section class="device" data-name="{{ d.name }}">
+<h3>{{ d.driver }}</h3>
+<p>{{ d.what }}</p>
+<h4>Hardware ID</h4>
+{% for id in d.ids %}<code>PCI\VEN_1AF4&amp;DEV_{{ id }}</code>
+{% endfor %}
+<h4>Articles</h4>
+{% for doc in d.docs %}<a href="{% include link.html url=doc.url %}">{{ doc.title }}</a>
+{% endfor %}{% unless d.docs %}<a href="{{ '/install/running-guest' | relative_url }}">Install drivers</a>
+{% endunless %}
+</section>
+{% endfor %}
+</div>
+</div>
+</div>
+</section>
+<div class="index">
+{% for section in site.data.nav %}
+<section id="{{ section.id }}">
+<h2>{{ section.title }}</h2>
+<p>{{ section.summary }}</p>
+<ul>
+{% for item in section.items %}<li><a href="{% include link.html url=item.url %}">{{ item.title }}</a></li>
+{% endfor %}</ul>
+</section>
+{% endfor %}
+</div>
+</main>

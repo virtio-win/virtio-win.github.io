@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign current = page.nav | default: page.url %}
+<div class="article-page">
+<main id="content" class="article">
+<article>
+<h1>{{ page.title | escape }}</h1>
+{% if page.ewdk %}
+<nav class="versions" aria-label="EWDK version">
+{% for v in site.data.ewdk %}<a href="{{ v.url | relative_url }}"{% if v.version == page.ewdk %} aria-current="page"{% endif %}>{{ v.version }}</a>
+{% endfor %}</nav>
+{% endif %}
+{{ content }}
+<p class="edit"><a href="https://github.com/{{ site.repository }}/edit/main/{{ page.path }}">Edit this page on GitHub</a></p>
+</article>
+<nav class="toc" aria-label="On this page" hidden></nav>
+</main>
+<nav class="menu" aria-label="Wiki">
+{% for section in site.data.nav %}
+<h2>{{ section.title }}</h2>
+<ul>
+{% for item in section.items %}<li><a href="{% include link.html url=item.url %}"{% if item.url == current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+{% endfor %}</ul>
+{% endfor %}
+</nav>
+</div>

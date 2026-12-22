@@ -1,0 +1,6 @@
+---
+layout: null
+---
+{% assign articles = site.pages | where: "layout", "article" %}[
+{% for p in articles %}{"title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "text": {{ p.content | strip_html | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]
