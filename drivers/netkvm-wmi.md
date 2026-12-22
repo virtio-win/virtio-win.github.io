@@ -3,7 +3,7 @@ layout: article
 title: "NetKVM: statistics with netkvm-wmi"
 permalink: /drivers/netkvm-wmi
 redirect_from:
-  - '/Knowledge-Base/NetKVM-WMI-interface-(netkvm-wmi.cmd)'
+  - '/Knowledge-Base/NetKVM-WMI-interface-(netkvm-wmi.cmd).html'
 ---
 
 **[netkvm-wmi.cmd](https://github.com/virtio-win/kvm-guest-drivers-windows/blob/master/NetKVM/DebugTools/WMI/netkvm-wmi.cmd)** is a simple developer-oriented tool that allows access to NetKVM driver to query or control the behavior of the driver.
