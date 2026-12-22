@@ -1,6 +1,21 @@
 (function () {
   'use strict';
 
+  // The fragment of the address, or '' if it is missing or malformed.
+  var fragment = function () {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+  };
+
+  // Articles: send links to sections that moved to another page there.
+  var article = document.querySelector('article[data-moved]');
+  if (article) {
+    var moved = JSON.parse(article.dataset.moved);
+    var id = fragment();
+    if (id && !document.getElementById(id) && Object.prototype.hasOwnProperty.call(moved, id)) {
+      location.replace(moved[id]);
+    }
+  }
+
   // Home page: show one device at a time.
   var list = document.querySelector('.devices');
   if (list) {
@@ -35,9 +50,11 @@
         button.textContent = node.textContent;
         button.addEventListener('click', function () { show(panels.indexOf(panel)); });
         panel.id = node.id;
+        node.removeAttribute('id');
+        node.className = 'tab-title';
+        panel.appendChild(node);
         bar.appendChild(button);
         panels.push(panel);
-        node.remove();
       } else if (panels.length) {
         panels[panels.length - 1].appendChild(node);
       }
@@ -49,7 +66,8 @@
       });
     }
     function follow() {
-      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var id = fragment();
+      var target = id && document.getElementById(id);
       panels.forEach(function (panel, i) {
         if (target && panel.contains(target)) { show(i); target.scrollIntoView(); }
       });
@@ -84,6 +102,10 @@
     var input = search.querySelector('input');
     var results = search.querySelector('.results');
     var pages;
+    // Each update and dismissal takes a new ticket. Results of an update are shown
+    // only if no newer update or dismissal has happened since it started.
+    var ticket = 0;
+    var dismiss = function () { ticket += 1; results.hidden = true; };
     var load = function () {
       if (!pages) {
         pages = fetch(search.dataset.index).then(function (r) {
@@ -95,10 +117,11 @@
       return pages;
     };
     var update = function () {
+      var mine = ticket += 1;
       var query = input.value.trim().toLowerCase();
       if (query.length < 2) { results.hidden = true; return; }
       load().then(function (all) {
-        if (query !== input.value.trim().toLowerCase()) { return; }
+        if (mine !== ticket) { return; }
         var words = query.split(/\s+/);
         var found = all.map(function (page) {
           var name = page.title.toLowerCase();
@@ -121,6 +144,7 @@
         if (!found.length) { results.textContent = 'No articles match. Try fewer words.'; }
         results.hidden = false;
       }).catch(function () {
+        if (mine !== ticket) { return; }
         results.textContent = 'Search didn’t load. Check your connection and try again.';
         results.hidden = false;
       });
@@ -129,10 +153,10 @@
     input.addEventListener('focus', function () { load().catch(function () {}); update(); });
     input.addEventListener('input', update);
     search.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') { results.hidden = true; input.focus(); results.hidden = true; }
+      if (event.key === 'Escape') { input.focus(); dismiss(); }
     });
     document.addEventListener('click', function (event) {
-      if (!search.contains(event.target)) { results.hidden = true; }
+      if (!search.contains(event.target)) { dismiss(); }
     });
   }
 }());
