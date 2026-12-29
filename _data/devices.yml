@@ -7,6 +7,7 @@
   docs:
     - { title: Receive segment coalescing, url: /drivers/netkvm-rsc }
     - { title: Statistics with netkvm-wmi, url: /drivers/netkvm-wmi }
+    - { title: Advanced properties, url: /drivers/netkvm-properties }
     - { title: NetKVM overview, url: "http://www.linux-kvm.org/page/WindowsGuestDrivers/kvmnet" }
 - name: Block disk
   driver: viostor
