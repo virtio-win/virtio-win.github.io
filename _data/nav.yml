@@ -8,6 +8,7 @@
     - { title: Load storage drivers during Windows setup, url: /install/windows-setup }
     - { title: Set up Windows 11 on ARM64, url: /install/windows-arm64 }
     - { title: Install a test-signed driver, url: /install/test-signed }
+    - { title: Guest tools installer reference, url: /install/guest-tools-installer }
     - { title: "Releases, builds and source tags", url: /install/releases }
 - id: drivers
   title: Drivers
