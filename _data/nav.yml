@@ -44,5 +44,6 @@
   summary: Send a fix to the drivers or this wiki.
   items:
     - { title: Submit a patch, url: /contribute/submit-a-patch }
+    - { title: Talks and further reading, url: /contribute/talks }
     - { title: Report a driver problem, url: "https://github.com/virtio-win/kvm-guest-drivers-windows/issues" }
     - { title: Edit this wiki, url: "https://github.com/virtio-win/virtio-win.github.io" }
