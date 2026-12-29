@@ -16,7 +16,7 @@ moved:
 ---
 
 Virtiofs is a shared file system that lets virtual machines access a directory tree on the host, it is designed to offer local file system semantics and performance.
-More information on the underlying approach is available at [virtio-fs.gitlab.io](https://virtio-fs.gitlab.io/). Virtiofs for Windows is a user mode file system, implemented using [WinFsp framework](https://github.com/billziss-gh/winfsp). Virtiofs consists of VirtIO-powered driver and user-space service based on WinFsp.
+More information on the underlying approach is available at [virtio-fs.gitlab.io](https://virtio-fs.gitlab.io/). Virtiofs for Windows is a user mode file system, implemented using [WinFsp framework](https://github.com/winfsp/winfsp). Virtiofs consists of VirtIO-powered driver and user-space service based on WinFsp.
 
 This guide includes setup instructions for QEMU and libvirt, and for Windows guests specifically.
 
@@ -158,11 +158,11 @@ The `virtiofsd` daemon is required on the host to enable Virtio-FS for guests.
 
 
 ### Setup with installer
-1. Download and install [WinFSP](https://github.com/billziss-gh/winfsp/releases) with at least "Core" feature enabled.
+1. Download and install [WinFSP](https://github.com/winfsp/winfsp/releases) with at least "Core" feature enabled.
 2. Install the virtiofs driver and service using the [installation wizard](../../install/running-guest.md#variant-1-using-the-installation-wizard).
 
 ### Manual setup (for development purposes)
-1. Download and install [WinFSP](https://github.com/billziss-gh/winfsp/releases) with at least "Core" feature enabled. If you plan to make changes to virtiofs driver or service then enable "Core", "Developer" and "Kernel Developer" features in the installer.
+1. Download and install [WinFSP](https://github.com/winfsp/winfsp/releases) with at least "Core" feature enabled. If you plan to make changes to virtiofs driver or service then enable "Core", "Developer" and "Kernel Developer" features in the installer.
 
 2. Install virtiofs driver with Device Manager or `pnputil.exe`.  
 To install via Device Manager:  
@@ -187,32 +187,45 @@ Go to **Device Manager**, click on **View → Devices by connection**
    ![](https://user-images.githubusercontent.com/8286747/151011678-88e804d8-4231-4597-932c-91b18e492492.png)
 
 ### Options
-The `virtiofs` service supports several configuration parameters that can be passed via command-line or stored in the Windows registry.  
-Virtiofs service can parse following settings from command-line:
 
+The `virtiofs` service reads its options from the command line or from the registry under `HKLM\Software\VirtIO-FS`. It reads the registry only when it gets no command-line arguments. Because a Windows service has no permanent arguments, the registry is the usual place for them.
 
-```
-  -d DebugFlags       [-1: enable all debug logs]
-  -D DebugLogFile     [file path; use - for stderr]
-  -i                  [case insensitive file system]
-  -F FileSystemName   [file system name for OS]
-  -m MountPoint       [X:|* (required if no UNC prefix)]
-  -t Tag              [mount tag; max 36 symbols]
-  -o UID:GID          [host owner UID:GID]
-```
+| Command line | Registry value | Type | Default | Meaning |
+|---|---|---|---|---|
+| `-d DebugFlags` | `DebugFlags` | DWORD | `0` | WinFsp debug flags. `-1` (`0xffffffff`) enables all debug logs. |
+| `-D DebugLogFile` | `DebugLogFile` | String | none | File for the debug log. `-` writes to stderr. |
+| `-i` | `CaseInsensitive` | DWORD | `0` | `1` makes the file system case insensitive. See [Case insensitivity](#case-insensitivity). |
+| `-H` | `HideDotFiles` | DWORD | `0` | `1` lists names that start with a dot (`.git`, `.env`) as hidden. Only directory listings get the hidden attribute; the files themselves don't change. |
+| `-n Seconds` | `NotifierEnabled` | DWORD | `0` | `1` turns on change notifications. `-n` turns them on and sets the interval in one go. Needs WinFsp 1.9 or later. See [Change notifications](#change-notifications). |
+| (with `-n`) | `NotifierIntervalSec` | DWORD | `3` | Seconds between checks for changes. `0` means 3; values above 60 are capped at 60. |
+| `-F FileSystemName` | `FileSystemName` | String | `VirtIO-FS` | File system name reported to Windows. See [File system name](#file-system-name). |
+| `-m MountPoint` | `MountPoint` | String | `*` | Drive letter such as `X:`, or `*` for the first free letter. |
+| `-u \Server\Share` | `VolumePrefix` | String | none | UNC prefix, written with single backslashes. Mounts the share as a network drive. See [Network drive](#network-drive). |
+| `-t Tag` | (none) | | first device found | Mount tag of the device to use, up to 36 characters. Used to [mount several shares](several-shares.md). |
+| `-o UID:GID` | `Owner` | String | owner of the shared folder | Host UID and GID used as the owner of new files and folders. |
+| (none) | `OverflowUid` | DWORD | `65534` | Host UID seen as `nobody`. Always read from the registry. |
+| (none) | `OverflowGid` | DWORD | `65534` | Host GID seen as `nobody`. Always read from the registry. |
 
-Since command-line arguments can't be assigned to Windows service permanently, virtiofs can parse them from the registry. When command-line arguments are absent the service looks up for the following parameters under `HKLM\Software\VirtIO-FS`:
-* `DebugFlags` (DWORD)
-* `DebugLogFile` (String)
-* `MountPoint` (String)
-* `CaseInsensitive` (DWORD)
-* `Owner` (String)
-* `FileSystemName` (String)
+For example, `virtiofs.exe -d -1 -D C:\viofs_debug.log -m X:` matches these registry values:
 
-For example, registry values depicted below correspond to `virtiofs.exe -d -1 -D C:\viofs_debug.log -m X:`. Please note that `-1` corresponds to `0xffffffff` in DWORD value. 
 ![](https://user-images.githubusercontent.com/8286747/146226495-0d7614ca-8a7d-4465-9aa3-3dc9dc9cb6de.png)
 
-Also, parameters named `OverflowUid` and `OverflowGid` are always parsed from the registry. Normally, these parameters only affect if the host daemon is running inside a Linux user namespace. They denote [UID and GID perceived as `nobody` on the host](https://www.kernel.org/doc/Documentation/sysctl/fs.txt), so they should be in sync with corresponding host values. If the service finds out shared folder root owner UID/GID becomes `nobody`, it will try previous UID/GID as owner for new files and folders. They assumed to be `65534` if no such parameters are found in the registry.
+`OverflowUid` and `OverflowGid` only matter when the host daemon runs inside a Linux user namespace. They are the [UID and GID seen as `nobody` on the host](https://www.kernel.org/doc/Documentation/sysctl/fs.txt), so keep them in sync with the host. When no `Owner` is set and the owner of the shared folder shows up as `nobody`, the service keeps the previous UID/GID as the owner of new files and folders.
+
+The options are parsed in [viofs/svc/virtiofs.cpp](https://github.com/virtio-win/kvm-guest-drivers-windows/blob/master/viofs/svc/virtiofs.cpp) (`ParseArgs` and `ParseRegistry`).
+
+### Network drive
+
+By default the share is a local disk to Windows, so Microsoft Defender scans the files on it as it does on a local volume. Each scan reads the file back from the host, which roughly halves small-file throughput ([kvm-guest-drivers-windows#1675](https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1675)).
+
+With a UNC prefix (`-u \Server\Share` or `VolumePrefix`), the service mounts the share as a network file system instead. Windows shows it as `\\Server\Share`, and `-m` / `MountPoint` still maps it to a drive letter. As on any network share, deleted files skip the Recycle Bin.
+
+### Change notifications
+
+With `-n` or `NotifierEnabled`, the service polls for changes made on the host, with no change needed in virtiofsd. It checks all open files and directories every `NotifierIntervalSec` seconds. When their timestamps change, it tells Windows, so an Explorer window that shows the directory refreshes and an application that holds a file open sees the host's changes ([#1616](https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1616)).
+
+* Only open handles are checked. A change to a file that nothing has open shows up when the directory is listed again.
+* With WinFsp older than 1.9, the service logs a message and runs without notifications ([#1757](https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1757)).
 
 ### Case insensitivity
 
