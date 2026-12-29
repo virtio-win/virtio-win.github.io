@@ -25,6 +25,7 @@
     - { title: SSH to a guest without a network, url: /guides/ssh-over-vsock }
     - { title: Run commands with the QEMU guest agent, url: /guides/guest-agent }
     - { title: Send guest console output to the host, url: /guides/console-output }
+    - { title: Remove VMware leftovers after V2V, url: /guides/vmware-cleanup }
 - id: build
   title: Build
   summary: Compile the drivers and work on the code.
