@@ -67,3 +67,7 @@
   driver: viocrypt
   what: Cryptographic device
   ids: ["1054"]
+- name: Shared memory
+  driver: ivshmem
+  what: Inter-VM shared memory
+  ids: ["1110"]
