@@ -8,6 +8,8 @@ The source of [virtio-win.github.io](https://virtio-win.github.io/), the wiki fo
 
 Feel free to contribute to this wiki! If you have any information to add or correct, you can either create a GitHub Pull Request (PR) or open an issue with the details.
 
+Read [contributing.md](contributing.md) before you send a pull request.
+
 ### Change an article
 
 Use the "Edit this page on GitHub" link at the end of the article.
