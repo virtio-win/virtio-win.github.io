@@ -38,7 +38,7 @@ Note: latest tag that support building of drivers for legacy operating systems:
 https://github.com/virtio-win/kvm-guest-drivers-windows/releases/tag/08.03.2021-last-buldable-point-XP
 
 Components to install
-* WinFsp https://github.com/billziss-gh/winfsp/releases/download/v1.8/winfsp-1.8.20304.msi (Core + Developer + Kernel Developer)
+* WinFsp https://github.com/winfsp/winfsp/releases/download/v1.8/winfsp-1.8.20304.msi (Core + Developer + Kernel Developer)
 * Cryprographic provider development kit (CPDK) Windows 10 https://www.microsoft.com/en-us/download/details.aspx?id=30688
 _(Note: The kit was updated, latest one was published 3/22/2021 and installs headers and binaries under ...\Windows Kits\10.0\...)_
 * .NET Framework version 4.8 https://dotnet.microsoft.com/download/dotnet-framework/thank-you/net48-web-installer
@@ -155,7 +155,7 @@ Note: if you save the above config as "c:\temp\virtio-win-drivers.vsconfig", you
 
 ### [5] install WinFsp 2020 (required both to build and use virtio-fs driver)
 
-[Download link](https://github.com/billziss-gh/winfsp/releases/download/v1.6/winfsp-1.6.20027.msi)
+[Download link](https://github.com/winfsp/winfsp/releases/download/v1.6/winfsp-1.6.20027.msi)
 
 * run winfsp-1.6.20027.msi and make sure the "Developer" option is checked.
 
