@@ -39,6 +39,7 @@
   items:
     - { title: Collect traces and debug a guest, url: /certify/tracing }
     - { title: HLK failures and known errata, url: /certify/hlk-errata }
+    - { title: "HCK-CI: driver tests on pull requests", url: /certify/hck-ci }
 - id: contribute
   title: Contribute
   summary: Send a fix to the drivers or this wiki.
