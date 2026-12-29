@@ -30,6 +30,7 @@
   summary: Compile the drivers and work on the code.
   items:
     - { title: Build with the EWDK, url: /build/ewdk/ }
+    - { title: Set up a development VM, url: /build/dev-environment }
     - { title: Customize a build, url: /build/customize }
     - { title: Use DMA in VirtIO WDF drivers, url: /build/dma }
     - { title: Older toolchains, url: /build/older-toolchains }
