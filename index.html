@@ -25,7 +25,7 @@ redirect_from:
 <h3>{{ d.driver }}</h3>
 <p>{{ d.what }}</p>
 <h4>Hardware ID</h4>
-{% for id in d.ids %}<code>PCI\VEN_1AF4&amp;DEV_{{ id }}</code>
+{% for id in d.ids %}<code>{% if id contains "\" %}{{ id | escape }}{% else %}PCI\VEN_1AF4&amp;DEV_{{ id }}{% endif %}</code>
 {% endfor %}
 <h4>Articles</h4>
 {% for doc in d.docs %}<a href="{% include link.html url=doc.url %}">{{ doc.title }}</a>
