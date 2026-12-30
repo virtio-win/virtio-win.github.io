@@ -126,18 +126,24 @@ if (!(Get-NetFirewallRule -Name "OpenSSH-Server-In-TCP" -ErrorAction SilentlyCon
 
 **Note:** For GUI-based installation or additional configuration options, see the [Microsoft OpenSSH documentation](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse).
 
-### 2.3. Install the VSock-TCP Bridge Service (vstbridge)
-The `vstbridge.exe` utility links the VSock channel to the SSH server.
+### 2.3. Check the VSock-TCP Bridge Service (vstbridge)
+The `vstbridge.exe` service links the VSock channel to the SSH server. It listens on VSock port 22 and forwards connections to TCP port 22 in the guest.
 
-1. Locate `vstbridge.exe`. This file is included with the virtio-win package in the directory where the viosock driver files are located.
+The viosock driver package installs `vstbridge.exe` and registers it as the automatic-start service `VsockTcpBridge`. Check that it runs:
+
+```powershell
+Get-Service VsockTcpBridge
+```
+
+With a driver package built before the bridge was added to the INF ([kvm-guest-drivers-windows#1761](https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1761)), install the service by hand:
+
+1. Copy `vstbridge.exe` from the folder with the viosock driver files to a permanent location.
 2. Open CMD or PowerShell as **Administrator** in that folder.
-3. Install the service:
+3. Install and start the service:
 
 ```bat
 vstbridge.exe -i
 ```
-
-The service will start automatically and listen for VSock connections on port 22.
 
 ## Step 3: Connect to the Guest (Host Side)
 
