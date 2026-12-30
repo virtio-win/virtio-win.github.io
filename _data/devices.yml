@@ -51,10 +51,14 @@
   driver: balloon
   what: Memory ballooning
   ids: ["1002", "1045"]
+  docs:
+    - { title: Balloon and memory statistics, url: /drivers/balloon }
 - name: Hotplug memory
   driver: viomem
   what: Memory hotplug
   ids: ["1058"]
+  docs:
+    - { title: Memory hotplug with viomem, url: "/drivers/balloon#memory-hotplug-with-viomem" }
 - name: Input
   driver: vioinput
   what: "Keyboard, mouse and tablet"
