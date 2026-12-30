@@ -6,71 +6,95 @@ redirect_from:
   - '/Knowledge-Base/Test-Driver-installation'
 ---
 
-Remember to be cautious when installing or updating drivers. Improper installation or incompatible drivers can cause system instability. Make sure you have the correct driver for your hardware and back up your data before making any significant changes to your system.
-
 This guide explains how to install a test-signed driver on Windows.
 
-## Step 1: Disable Secure Boot Mode
+## Step 1: Turn off Secure Boot
 
-The Test-Signing Mode is incompatible with Secure Boot Mode. Therefore, you must disable Secure Boot Mode before enabling Test-Signing Mode.
-To disable Secure Boot Mode, you need to refer to the QEMU or OpenShift documentation for the specific instructions.
+Windows does not allow test-signing mode while Secure Boot is on. If you try, `bcdedit` fails with "The value is protected by Secure Boot policy and cannot be modified or deleted" ([Microsoft: Loading test signed code](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option)). Boot the VM with UEFI firmware that does not implement Secure Boot.
 
-## Step 2: Enable Test-Signing Mode
+<div class="tabs" markdown="1">
 
-Before you can install a test-signed driver, you must enable test-signing mode.
+### libvirt
 
-1.  **Open Command Prompt as Administrator:**
-    - Press the **Windows key**.
-    - Type `cmd` into the search bar.
-    - Right-click on **Command Prompt** in the search results and select **Run as administrator**.
+Let libvirt pick a UEFI firmware without Secure Boot ([libvirt domain XML: firmware](https://libvirt.org/formatdomain.html#bios-bootloader), libvirt 7.2.0 or later):
 
-2.  **Enable Test-Signing:**
-    - In the Command Prompt window, type the following command and press **Enter**:
-      ```
-      bcdedit /set testsigning on
-      ```
-    - You should see the message: "The operation completed successfully."
+```xml
+<os firmware='efi'>
+  <type>hvm</type>
+  <firmware>
+    <feature enabled='no' name='secure-boot'/>
+  </firmware>
+</os>
+```
 
-3.  **Reboot Your Computer:**
-    - For the change to take effect, you must restart your computer. After rebooting, you will see a "Test Mode" watermark on your desktop, which indicates that test-signing mode is active.
+For an existing VM, the NVRAM file still holds the variables from the old firmware. Start the VM once with `virsh start --reset-nvram <vm>` to recreate it from the template of the new firmware.
 
-## Step 3: Install driver
+### QEMU
 
-### Variant 1: using Device Manager
+Use the OVMF build without Secure Boot. On Fedora (package `edk2-ovmf`), the files in `/usr/share/edk2/ovmf/` are:
 
-1. **Plug in the Device:** First, make sure the device for which you want to install the driver is connected to your computer. It should be recognized as an unknown device or have an error indicator in Device Manager.
+| File | Contents |
+|---|---|
+| `OVMF_CODE.fd` | Firmware without Secure Boot. Use this one. |
+| `OVMF_CODE.secboot.fd` | Firmware with Secure Boot (needs SMM and a q35 machine). |
+| `OVMF_VARS.fd` | Empty variable store. |
+| `OVMF_VARS.secboot.fd` | Variable store with Secure Boot keys enrolled and Secure Boot turned on. |
 
-2. **Open Device Manager:**
-   - Press the Windows key.
-   - Type "Device Manager" into the search bar.
-   - Click on "Device Manager" in the search results.
+Copy the variable store for the VM, and pass both files as pflash drives:
 
-3. **Locate the Device:**
-   In Device Manager, find and expand the category that corresponds to the device you want to install a driver for. The device may appear under "Other devices" with a yellow triangle icon, indicating a problem with the driver.
+```bash
+cp /usr/share/edk2/ovmf/OVMF_VARS.fd win-vars.fd
+qemu-system-x86_64 \
+  ... \
+  -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/ovmf/OVMF_CODE.fd \
+  -drive if=pflash,format=raw,file=win-vars.fd
+```
 
-4. **Install the Driver:**
-   Right-click on the device with the missing driver and select "Update driver."
+The file names come from the [Fedora edk2 package](https://src.fedoraproject.org/rpms/edk2/blob/rawhide/f/edk2.spec). Other distributions use other names and paths. The firmware descriptors in `/usr/share/qemu/firmware/*.json` list each firmware file, its variable store template and whether it has the `secure-boot` feature.
 
-5. **Choose How to Search for Drivers:**
-   - Select "Browse my computer for drivers" and click "Next".
+</div>
 
-6. **Specify the Driver Location:**
-   Browse to the folder containing the downloaded driver files, or select the appropriate folder where the driver is located. Click "Next" to continue.
+To check in the guest, run `Confirm-SecureBootUEFI` in an elevated PowerShell. It returns `False` when Secure Boot is off.
 
-7. **Confirm Driver Installation:**
-   Windows will analyze the driver package and confirm whether it's compatible with your device. If it is, you'll see a message confirming that the driver will be installed. Click "Install" to proceed.
+## Step 2: Turn on test-signing mode
 
-8. **Confirm driver installation warning:**
-   Proceed with the installation prompts. You may see a warning that Windows cannot verify the publisher or that the driver's test signature is not trusted by default. Confirm that you want to install it anyway.
+In an elevated Command Prompt, run:
 
-9. **Wait for Installation:**
-   Windows will install the driver. This may take a moment, and you may see a progress bar.
+```bat
+bcdedit /set testsigning on
+```
 
-10. **Complete the Installation:**
-   Once the driver installation is complete, you'll see a message indicating the successful installation. Click "Close" or "Finish" to complete the process.
+Reboot the VM. Windows shows a "Test Mode" watermark on the desktop while test signing is on. To turn it off later, run `bcdedit /set testsigning off` and reboot.
 
-11. **Verify Installation:**
-    After the installation, the device should no longer have an error indicator in Device Manager. It should be listed under the appropriate category without any warnings.
+## Step 3: Sign the driver and trust the test certificate (optional)
 
-12. **Reboot (if necessary):**
-    In some cases, Windows may prompt you to restart your computer to finalize the driver installation. If prompted, save your work and restart your computer.
+With test signing on, Windows loads drivers signed with any certificate; the certificate does not need to chain to a trusted root. Each driver file must still be signed.
+
+To create a test certificate, sign a driver package and install the public certificate on a test VM, you can use the [driver-signing scripts in win-automation](https://github.com/virtio-win/win-automation/blob/main/driver-signing/README.md):
+
+- `Set-DriverTestSigningHost.ps1 -Action New` creates a self-signed test identity on the signing machine and exports `driver-test.pfx` and `driver-test.cer`.
+- `Sign-DriverPackage.ps1` signs a staged INF package into a new directory, and `Test-DriverPackageSignature.ps1` verifies it.
+- On the test VM, `Set-DriverTestTarget.ps1 -CertificateFile .\driver-test.cer` adds the public certificate to `LocalMachine\TrustedPublisher` and `LocalMachine\Root`. `Set-DriverTestTarget.ps1 -TestSigning On` sets `testsigning`, after it checks that Secure Boot is off.
+
+Install the certificate only on dedicated test VMs. See the README for all options.
+
+## Step 4: Install the driver
+
+### Variant 1: using pnputil
+
+In an elevated Command Prompt, add the driver package to the driver store and install it on matching devices ([PnPUtil command syntax](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax)):
+
+```bat
+pnputil /add-driver C:\path\to\driver.inf /install
+```
+
+PnPUtil does not force the driver onto a device if another driver ranks higher. Check the result with `pnputil /enum-devices /drivers`.
+
+### Variant 2: using Device Manager
+
+1. In Device Manager, right-click the device and select **Update driver**. A device without a driver is listed under **Other devices**.
+2. Select **Browse my computer for drivers**, browse to the folder with the driver's INF file, and click **Next**.
+3. If Windows warns that it can't verify the publisher of the driver, confirm that you want to install it.
+4. Reboot if Windows asks you to.
+
+After the installation, the device should no longer show a warning sign in Device Manager.
