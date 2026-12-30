@@ -15,12 +15,14 @@
   docs:
     - { title: Load it during Windows setup, url: /install/windows-setup }
     - { title: viostor overview, url: "http://www.linux-kvm.org/page/WindowsGuestDrivers/viostor" }
+    - { title: Tune storage, url: /drivers/storage }
 - name: SCSI disk
   driver: vioscsi
   what: SCSI storage controller
   ids: ["1004", "1048"]
   docs:
     - { title: Load it during Windows setup, url: /install/windows-setup }
+    - { title: Tune storage, url: /drivers/storage }
 - name: Shared folder
   driver: viofs
   what: virtio-fs file sharing
