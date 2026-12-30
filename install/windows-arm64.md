@@ -44,8 +44,8 @@ You should now have the following files in your working directory:
 ```bash
 qemu-system-aarch64 \
   -M virt -m 8G -cpu max,pauth-impdef=on -smp 8 \
-  -bios ./QEMU_EFI.fd\
-  -accel tcg,thread=multi\
+  -bios ./QEMU_EFI.fd \
+  -accel tcg,thread=multi \
   -device ramfb \
   -device qemu-xhci -device usb-kbd -device usb-tablet \
   -nic user,model=virtio-net-pci \
@@ -53,7 +53,7 @@ qemu-system-aarch64 \
   -drive if=none,id=install,format=raw,media=cdrom,file=./Win11_*.iso \
   -device usb-storage,drive=virtio-drivers \
   -drive if=none,id=virtio-drivers,format=raw,media=cdrom,file=./virtio-win-*.iso \
-  -drive if=virtio,id=system,format=raw,file=./win11-arm64.img  
+  -drive if=virtio,id=system,format=raw,file=./win11-arm64.img
 ```
 
 ### Option B: Hardware acceleration (KVM, aarch64 host)
