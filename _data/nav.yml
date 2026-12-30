@@ -9,6 +9,7 @@
     - { title: Set up Windows 11 on ARM64, url: /install/windows-arm64 }
     - { title: Install a test-signed driver, url: /install/test-signed }
     - { title: "Releases, builds and source tags", url: /install/releases }
+    - { title: "What's on the virtio-win ISO", url: /install/iso-layout }
 - id: drivers
   title: Drivers
   summary: Set up and tune one driver.
