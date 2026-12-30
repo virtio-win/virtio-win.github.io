@@ -1,5 +1,7 @@
 # Devices in the finder on the home page.
 # The IDs come from the INF files in kvm-guest-drivers-windows.
+# Write a VirtIO PCI ID as its device number ("1050"); the page adds PCI\VEN_1AF4&DEV_.
+# Write any other ID in full, with a backslash (PCI\VEN_1234&DEV_1111).
 - name: Network
   driver: NetKVM
   what: Network adapter
@@ -46,7 +48,14 @@
   what: Display adapter
   ids: ["1050"]
   docs:
+    - { title: "Display: viogpudo and stdvga", url: /drivers/display }
     - { title: HLK display errata, url: /certify/hlk-errata }
+- name: Standard VGA
+  driver: stdvga
+  what: QEMU standard VGA display
+  ids: ['PCI\VEN_1234&DEV_1111']
+  docs:
+    - { title: "Display: viogpudo and stdvga", url: /drivers/display }
 - name: Balloon
   driver: balloon
   what: Memory ballooning
