@@ -124,4 +124,4 @@ Note: latest tag that supports the building of drivers for legacy operating syst
 
 Run `buildAll.bat` for the complete build including SDV. Note that an SDV build takes a long time.
 
-Set VIRTIO_WIN_SDV_2022=1 to build DVL for system device drivers.
+By default the SDV build (`build_sdv.bat`) covers only NetKVM, vioscsi and viostor. Set `VIRTIO_WIN_SDV_2022=1` to also run SDV for the other drivers (Balloon, fwcfg, ivshmem, pvpanic, viorng, vioserial, viosock, viofs, vioinput, viomem).
