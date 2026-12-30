@@ -14,7 +14,7 @@ This guide explains how to install and run a Windows 11 for ARM64 virtual machin
 - Download the Windows 11 (ARM64) ISO from Microsoft’s download page: [Windows 11 for Arm-based PCs](https://www.microsoft.com/en-us/software-download/windows11arm64).
 
 ### Virtio drivers
-- Download the latest `virtio-win` driver ISO from the repository page: [virtio-win](https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md). It will be used during setup to provide the storage and network drivers.
+- Download the [virtio-win ISO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso). Setup uses it for the storage and network drivers. Other builds are listed in the [virtio-win-pkg-scripts README](https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md).
 
 ### EFI
 - Install the AArch64 UEFI firmware from your distribution (packages: `qemu-efi-aarch64` or `edk2-aarch64`). This provides `QEMU_EFI.fd`.
