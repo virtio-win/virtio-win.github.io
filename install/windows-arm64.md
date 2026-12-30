@@ -109,10 +109,13 @@ Everything else remains the same.
    - If the OOBE insists on a network connection, press Shift+F10 and run:
 
 ```bat
-OOBE\BYPASSNRO
+reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OOBE /v BypassNRO /t REG_DWORD /d 1 /f
+shutdown /r /t 0
 ```
 
    - The system will reboot and offer an option to proceed without a network.
+   - This is what the `OOBE\BYPASSNRO` script did. Microsoft [removed the script](https://blogs.windows.com/windows-insider/2025/03/28/announcing-windows-11-insider-preview-build-26200-5516-dev-channel/) starting with Insider build 26200.5516. On older images you can still run `OOBE\BYPASSNRO` instead.
+   - Insider builds 26220.6772 and 26120.6772 and later [remove the known ways to create a local account in OOBE](https://blogs.windows.com/windows-insider/2025/10/06/announcing-windows-11-insider-preview-build-26220-6772-dev-channel/), and the registry value may have no effect there. On such images, either connect the VM to the network and sign in with a Microsoft account, or create the local account with an answer file: put an `Autounattend.xml` with a [`LocalAccounts`](https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/microsoft-windows-shell-setup-useraccounts-localaccounts) entry in the `oobeSystem` pass at the root of a removable drive attached to the VM. Windows Setup [searches removable drives](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview#implicit-answer-file-search-order) for this file.
 
 7. First boot to the Windows desktop
    - After the reboot, choose “I don’t have internet” → “Continue with limited setup”.
