@@ -40,6 +40,7 @@
   what: Host and guest sockets
   ids: ["1012", "1053"]
   docs:
+    - { title: Host and guest sockets, url: /drivers/viosock }
     - { title: SSH to a guest without a network, url: /guides/ssh-over-vsock }
 - name: Display
   driver: viogpudo
