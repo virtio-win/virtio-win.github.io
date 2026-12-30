@@ -8,21 +8,24 @@ redirect_from:
 
 For any kind of build (EWDK or Visual Studio) there are environment variables affecting the result of the build
 
-## Exclude legacy operating systems
+## Target operating systems
 
-By default the build process create drivers for all the operating systems:
-* Legacy ones: XP, 2003, Vista, 2008, 2008R2, Win 7
-* Active ones: Win 8 (same as 2012), Win 8.1 (same as 2012R2), Win 10 (same as 2016 and 2019)
+The current build scripts build drivers only for Windows 10 and Windows 11 (`Win10` and `Win11` configurations). The `VIRTIO_WIN_NO_LEGACY` variable is no longer used.
 
-Build for legacy operating systems does not make too much sense today. In order to exclude them from the build, use the environment variable
+To build drivers for older Windows versions, check out the last buildable tag for that version. See [Older toolchains](older-toolchains.md#windows-7-and-below) and [Notes on the build batch](ewdk/index.md#notes-on-the-build-batch).
 
-**VIRTIO_WIN_NO_LEGACY=1**
+## Skip ARM64 or CAB creation
+
+* **VIRTIO_WIN_NO_ARM=1**: don't build the ARM64 drivers.
+* **VIRTIO_WIN_NO_CAB_CREATION=1**: `buildAll.bat` doesn't run `build_cab.bat`.
 
 ## Generate INF files compatible with DIFx framework
-By default the build generate INF files with exact OS ornamentation, i.e drivers for Win10 contain suffix ".10.0".
+By default the build generates INF files with exact OS ornamentation: drivers for Win10 get the suffix ".10.0" and drivers for Win11 get ".10.0...16299".
 
 For example "%VENDOR% = NetKVM, NTamd64.10.0"
 
 This completely correct ornamentation allows operating system to find proper driver when only top-level directory is selected in manual installation. However if automatic driver installation procedure uses DIFx (like WIX does) to install specific drivers for the current OS, the framework fails to install selected driver (DIFx supports only drivers without OS ornamentation or with OS specifier up to 6.3). In order to generate INF files compatible with DIFx, use the environment variable
 
 **WIN10_INF_DIFX_COMPAT=1**
+
+With it, Win10 drivers get the suffix ".6.3" (see [build/Driver.Common.props](https://github.com/virtio-win/kvm-guest-drivers-windows/blob/master/build/Driver.Common.props)).
