@@ -18,6 +18,7 @@
     - { title: "virtio-fs: limits and tests", url: /drivers/virtio-fs/tests }
     - { title: "NetKVM: receive segment coalescing", url: /drivers/netkvm-rsc }
     - { title: "NetKVM: statistics with netkvm-wmi", url: /drivers/netkvm-wmi }
+    - { title: "NetKVM: UDP segmentation offload", url: /drivers/netkvm-uso }
 - id: guides
   title: Guides
   summary: Connect the host and the guest.
