@@ -10,6 +10,8 @@ redirect_from:
 
 It is based on WMI interface of the network driver: WMI commands are converted to custom OID that the OS sends to the NetKVM driver.
 
+It runs the queries with PowerShell (`Get-CimInstance -Namespace root\wmi`). [netkvm-wmic.cmd](https://github.com/virtio-win/kvm-guest-drivers-windows/blob/master/NetKVM/DebugTools/WMI/netkvm-wmic.cmd) in the same folder takes the same commands but uses `wmic`. If `wmic` is missing, it installs it with `dism /online /add-capability /capabilityname:wmic`.
+
 In case of multiple NetKVM devices (multiple network adapters) each command of the netkvm-wmi.cmd is executed for all the devices.
 
 **The batch file requires administrative permissions, run it from administrator command line.**
